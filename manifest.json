@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "ตกปลาออโต้ สำหรับ Night Camp (ไม่เป็นทางการ)",
+  "short_name": "ตกปลาออโต้",
+  "version": "1.3",
+  "description": "ตกปลาอัตโนมัติในเกม Night Camp: เหวี่ยงเบ็ด กดตอนปลากิน และคุมเข็มในช่องเขียวให้เอง ไม่เกี่ยวข้องกับผู้พัฒนาเกม",
+  "minimum_chrome_version": "111",
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": {
+    "default_title": "ตกปลาออโต้: คลิกเพื่อเริ่ม/หยุด",
+    "default_icon": { "16": "icons/16.png", "48": "icons/48.png" }
+  },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["scripting"],
+  "host_permissions": ["https://play.nightcamp.app/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://play.nightcamp.app/*"],
+      "js": ["autofish.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ]
+}
